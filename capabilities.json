@@ -1,0 +1,382 @@
+{
+    "dataRoles": [
+        {
+            "name": "source",
+            "displayName": "Source",
+            "description": "What identifies the start of each link, for example an address. Two rows with the same value here are the same circle",
+            "kind": "Grouping"
+        },
+        {
+            "name": "target",
+            "displayName": "Target",
+            "description": "What identifies the end of each link",
+            "kind": "Grouping"
+        },
+        {
+            "name": "sourceAlias",
+            "displayName": "Source alias",
+            "description": "Optional. The name shown for the source in place of its Source value",
+            "kind": "Grouping"
+        },
+        {
+            "name": "targetAlias",
+            "displayName": "Target alias",
+            "description": "Optional. The name shown for the target in place of its Target value",
+            "kind": "Grouping"
+        },
+        {
+            "name": "linkType",
+            "displayName": "Link type",
+            "description": "Optional. Sets the colour of each link and lets links be filtered by type",
+            "kind": "Grouping"
+        },
+        {
+            "name": "sourceGroup",
+            "displayName": "Source group",
+            "description": "Optional. Sets the colour of the source circle",
+            "kind": "Grouping"
+        },
+        {
+            "name": "targetGroup",
+            "displayName": "Target group",
+            "description": "Optional. Sets the colour of the target circle",
+            "kind": "Grouping"
+        },
+        {
+            "name": "amount",
+            "displayName": "Amount",
+            "description": "Optional. A total for each link, such as value moved",
+            "kind": "Measure"
+        },
+        {
+            "name": "count",
+            "displayName": "Count",
+            "description": "Optional. How many times each link happened",
+            "kind": "Measure"
+        }
+    ],
+    "dataViewMappings": [
+        {
+            "conditions": [
+                {
+                    "source": {
+                        "max": 1
+                    },
+                    "target": {
+                        "max": 1
+                    },
+                    "linkType": {
+                        "max": 1
+                    },
+                    "sourceGroup": {
+                        "max": 1
+                    },
+                    "targetGroup": {
+                        "max": 1
+                    },
+                    "amount": {
+                        "max": 1
+                    },
+                    "count": {
+                        "max": 1
+                    },
+                    "sourceAlias": {
+                        "max": 1
+                    },
+                    "targetAlias": {
+                        "max": 1
+                    }
+                }
+            ],
+            "table": {
+                "rows": {
+                    "select": [
+                        {
+                            "for": {
+                                "in": "source"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "target"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "sourceAlias"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "targetAlias"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "linkType"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "sourceGroup"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "targetGroup"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "amount"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "count"
+                            }
+                        }
+                    ],
+                    "dataReductionAlgorithm": {
+                        "window": {
+                            "count": 30000
+                        }
+                    }
+                }
+            }
+        }
+    ],
+    "objects": {
+        "circles": {
+            "properties": {
+                "minSize": {
+                    "type": {
+                        "numeric": true
+                    }
+                },
+                "maxSize": {
+                    "type": {
+                        "numeric": true
+                    }
+                },
+                "spacing": {
+                    "type": {
+                        "numeric": true
+                    }
+                }
+            }
+        },
+        "links": {
+            "properties": {
+                "minWidth": {
+                    "type": {
+                        "numeric": true
+                    }
+                },
+                "maxWidth": {
+                    "type": {
+                        "numeric": true
+                    }
+                },
+                "arrows": {
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "otherColor": {
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                },
+                "otherOpacity": {
+                    "type": {
+                        "numeric": true
+                    }
+                },
+                "colouredOpacity": {
+                    "type": {
+                        "numeric": true
+                    }
+                }
+            }
+        },
+        "linkColours": {
+            "properties": {
+                "colour1": {
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                },
+                "colour2": {
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                },
+                "colour3": {
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                },
+                "colour4": {
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                },
+                "colour5": {
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                },
+                "colour6": {
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                },
+                "colour7": {
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                },
+                "colour8": {
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "labels": {
+            "properties": {
+                "show": {
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "color": {
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                },
+                "fontSize": {
+                    "type": {
+                        "formatting": {
+                            "fontSize": true
+                        }
+                    }
+                },
+                "maxShown": {
+                    "type": {
+                        "numeric": true
+                    }
+                }
+            }
+        },
+        "layout": {
+            "properties": {
+                "repulsion": {
+                    "type": {
+                        "numeric": true
+                    }
+                },
+                "reach": {
+                    "type": {
+                        "numeric": true
+                    }
+                },
+                "linkDistance": {
+                    "type": {
+                        "numeric": true
+                    }
+                },
+                "gravity": {
+                    "type": {
+                        "numeric": true
+                    }
+                },
+                "keepDragged": {
+                    "type": {
+                        "bool": true
+                    }
+                }
+            }
+        },
+        "panel": {
+            "properties": {
+                "show": {
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "width": {
+                    "type": {
+                        "numeric": true
+                    }
+                },
+                "fontSize": {
+                    "type": {
+                        "formatting": {
+                            "fontSize": true
+                        }
+                    }
+                }
+            }
+        },
+        "state": {
+            "properties": {
+                "colouredLinks": {
+                    "type": {
+                        "text": true
+                    }
+                }
+            }
+        }
+    },
+    "tooltips": {
+        "supportedTypes": {
+            "default": true,
+            "canvas": true
+        }
+    },
+    "supportsLandingPage": true,
+    "supportsMultiVisualSelection": true,
+    "privileges": []
+}

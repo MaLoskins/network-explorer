@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Build output (pbiviz package)
+dist/
+*.pbiviz
+
+# pbiviz / webpack temp files
+.tmp/
+.api/
+webpack.statistics.*.html
+
+# Dev server certificates
+certs/
+*.pem
+*.pfx
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.*
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

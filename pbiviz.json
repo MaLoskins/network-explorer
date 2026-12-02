@@ -1,0 +1,21 @@
+{
+    "visual": {
+        "name": "networkExplorer",
+        "displayName": "Network explorer",
+        "guid": "networkExplorer9A2C4E6F8B1D43A5927C0E1F2A3B4C5D",
+        "visualClassName": "Visual",
+        "version": "1.0.0.0",
+        "description": "Interactive network of typed links between a Source and a Target, with filtering, search and a detail panel.",
+        "supportUrl": "https://maloskins.com",
+        "gitHubUrl": ""
+    },
+    "apiVersion": "5.11.1",
+    "author": { "name": "Maloskins", "email": "matthew.haskins.mh@gmail.com" },
+    "assets": { "icon": "assets/icon.png" },
+    "externalJS": null,
+    "style": "style/visual.less",
+    "capabilities": "capabilities.json",
+    "dependencies": null,
+    "stringResources": [],
+    "version": "1.0.0.0"
+}

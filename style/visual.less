@@ -1,0 +1,406 @@
+.network-explorer {
+    position: relative;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: "Segoe UI", wf_segoe-ui_normal, helvetica, arial, sans-serif;
+    font-size: 12px;
+
+    // ---- filter panel on the left
+    .filters {
+        flex: 0 0 240px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 8px;
+        box-sizing: border-box;
+        overflow-y: auto;
+        border-right: 1px solid rgba(128, 128, 128, 0.3);
+    }
+
+    .section {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 8px 10px 10px;
+        border-radius: 4px;
+        background: rgba(128, 128, 128, 0.1);
+    }
+
+    h4 {
+        margin: 0;
+        font-size: 0.92em;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
+
+    .hint {
+        font-size: 0.92em;
+        line-height: 1.35;
+        opacity: 0.65;
+    }
+
+    input[type="search"], select, button {
+        font: inherit;
+        color: inherit;
+        background: rgba(128, 128, 128, 0.15);
+        border: 1px solid rgba(128, 128, 128, 0.4);
+        border-radius: 3px;
+        padding: 4px 6px;
+        box-sizing: border-box;
+    }
+
+    input[type="search"], select {
+        width: 100%;
+    }
+
+    option {
+        color: #000;
+    }
+
+    button {
+        cursor: pointer;
+
+        &:hover {
+            background: rgba(128, 128, 128, 0.3);
+        }
+    }
+
+    .buttons {
+        display: flex;
+        gap: 6px;
+
+        button {
+            flex: 1;
+        }
+    }
+
+    // one row per link type or group: tick box, colour, name, how many
+    .entry {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 3px 4px;
+        border-radius: 3px;
+        user-select: none;
+
+        input {
+            flex: none;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        i {
+            flex: none;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .line {
+            width: 18px;
+            height: 4px;
+            border-radius: 2px;
+        }
+
+        .plain {
+            background: currentColor;
+            opacity: 0.35;
+        }
+
+        .name {
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .number {
+            font-variant-numeric: tabular-nums;
+            opacity: 0.6;
+        }
+
+        .remove {
+            flex: none;
+            padding: 0 5px;
+            font-size: 0.92em;
+            line-height: 16px;
+            opacity: 0.7;
+        }
+
+        &.off .name, &.off .number, &.off i {
+            opacity: 0.3;
+        }
+
+    }
+
+    // the drop-down for choosing which link types get a colour
+    .picker {
+        position: relative;
+
+        > button {
+            width: 100%;
+            text-align: left;
+        }
+
+        .menu {
+            display: none;
+            position: absolute;
+            z-index: 2;
+            top: 100%;
+            left: 0;
+            right: 0;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 2px;
+            padding: 4px;
+            border: 1px solid rgba(128, 128, 128, 0.5);
+            border-radius: 3px;
+
+            &.open {
+                display: block;
+            }
+        }
+
+        .option {
+            cursor: pointer;
+
+            &:hover {
+                background: rgba(128, 128, 128, 0.25);
+            }
+
+            .check {
+                flex: 0 0 12px;
+                font-weight: 700;
+            }
+
+            &.on .name {
+                font-weight: 600;
+            }
+
+            &.unavailable {
+                cursor: default;
+                opacity: 0.4;
+            }
+        }
+    }
+
+    // ---- the graph
+    .stage {
+        position: relative;
+        flex: 1;
+        min-width: 0;
+    }
+
+    canvas {
+        display: block;
+        cursor: grab;
+    }
+
+    .message {
+        position: absolute;
+        top: 50%;
+        width: 100%;
+        text-align: center;
+        opacity: 0.6;
+        pointer-events: none;
+    }
+
+    .count {
+        position: absolute;
+        left: 10px;
+        bottom: 8px;
+        font-size: 0.92em;
+        white-space: pre;
+        opacity: 0.6;
+        pointer-events: none;
+    }
+
+    // ---- detail panel, over the right of the graph
+    .detail {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        max-height: calc(100% - 20px);
+        width: 300px;
+        max-width: calc(100% - 20px);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 14px;
+        box-sizing: border-box;
+        overflow-x: hidden;
+        overflow-y: auto;
+        border: 1px solid rgba(128, 128, 128, 0.4);
+        border-radius: 6px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+
+        i {
+            flex: none;
+        }
+
+        .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+        }
+
+        .line {
+            width: 14px;
+            height: 4px;
+            border-radius: 2px;
+        }
+
+        .plain {
+            background: currentColor;
+            opacity: 0.35;
+        }
+
+        // name and close button
+        .title {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 1.25em;
+            font-weight: 600;
+            line-height: 1.25;
+
+            span {
+                flex: 1;
+                min-width: 0;
+                overflow-wrap: anywhere;
+            }
+
+            button {
+                flex: none;
+                padding: 0 7px;
+                font-size: 0.85em;
+                line-height: 1.5;
+            }
+        }
+
+        // the node's id: wraps rather than running off the side, and can be selected to copy
+        .id {
+            padding: 6px 8px;
+            border-radius: 4px;
+            background: rgba(128, 128, 128, 0.12);
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 0.9em;
+            line-height: 1.35;
+            overflow-wrap: anywhere;
+            user-select: text;
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            align-self: flex-start;
+            gap: 6px;
+            padding: 3px 9px;
+            border-radius: 10px;
+            background: rgba(128, 128, 128, 0.15);
+
+            i {
+                width: 9px;
+                height: 9px;
+                border-radius: 50%;
+            }
+        }
+
+        // three headline figures side by side
+        .stats {
+            display: flex;
+            gap: 6px;
+
+            div {
+                flex: 1;
+                min-width: 0;
+                padding: 6px 4px;
+                border-radius: 4px;
+                background: rgba(128, 128, 128, 0.12);
+                text-align: center;
+            }
+
+            b {
+                display: block;
+                font-size: 1.25em;
+            }
+
+            span {
+                display: block;
+                font-size: 0.85em;
+                opacity: 0.65;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+        }
+
+        h4 {
+            margin-top: 4px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid rgba(128, 128, 128, 0.3);
+        }
+
+        // lists: the text column takes the room and is cut short if need be, so the numbers always fit
+        .rows {
+            display: grid;
+            gap: 5px 10px;
+            align-items: center;
+
+            &.three {
+                grid-template-columns: minmax(0, 1fr) auto auto;
+            }
+
+            &.two {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 1px;
+            }
+        }
+
+        .head {
+            font-size: 0.85em;
+            opacity: 0.6;
+            text-align: right;
+        }
+
+        .label {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            min-width: 0;
+
+            span {
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+        }
+
+        .number {
+            font-variant-numeric: tabular-nums;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .pick {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 10px;
+            align-items: center;
+            padding: 4px 6px;
+            margin: 0 -6px;
+            border-radius: 3px;
+            cursor: pointer;
+
+            &:hover {
+                background: rgba(128, 128, 128, 0.2);
+            }
+        }
+    }
+}
